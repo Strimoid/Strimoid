@@ -26,6 +26,7 @@
             <div class="dropdown-menu">
                 <a class="dropdown-item" href="#password" data-bs-toggle="tab">Zmiana hasła</a>
                 <a class="dropdown-item" href="#email" data-bs-toggle="tab">Zmiana adresu email</a>
+                <a class="dropdown-item" href="#passkeys" data-bs-toggle="tab">{{ trans('passkeys.passkeys') }}</a>
             </div>
         </li>
 
@@ -79,6 +80,10 @@
 
         <div class="tab-pane" id="email">
             @include('user.settings.change_email')
+        </div>
+
+        <div class="tab-pane" id="passkeys">
+            @include('user.settings.passkeys')
         </div>
 
         <div class="tab-pane" id="settings">

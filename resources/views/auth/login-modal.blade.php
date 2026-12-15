@@ -3,7 +3,7 @@
         <div class="modal-content">
             <div class="modal-body">
                 {{ html()->form(action: action('AuthController@login'))->class(['navbar-form'])->open() }}
-                <input type="text" name="username" placeholder="@ucFirstLang('auth.username')" class="form-control" style="margin-bottom: 10px" autocomplete="username" autofocus>
+                <input type="text" name="username" placeholder="@ucFirstLang('auth.username')" class="form-control" style="margin-bottom: 10px" autocomplete="username webauthn" autofocus>
                 <input type="password" name="password" placeholder="@ucFirstLang('auth.password')" class="form-control" style="margin-bottom: 10px" autocomplete="current-password">
 
                 <div class="m-b-1">
@@ -21,6 +21,8 @@
                 <button type="submit" class="btn btn-primary w-100 mt-3">
                     {{ ucfirst(trans('auth.sign_in')) }}
                 </button>
+
+                @include('auth.passkey-button', ['class' => 'w-100 mt-2'])
                 {{ html()->form()->close() }}
 
                 <hr>

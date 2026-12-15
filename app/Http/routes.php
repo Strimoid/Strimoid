@@ -9,6 +9,8 @@ Route::get('/health', ['uses' => 'HealthController@health']);
 /* Auth ============================================================================================================= */
 Route::get('/login', ['middleware' => 'guest', 'as' => 'login_form', 'uses' => 'AuthController@showLoginForm']);
 Route::post('/login', ['middleware' => 'guest', 'uses' => 'AuthController@login']);
+Route::post('/login/passkey/options', ['middleware' => 'guest', 'as' => 'auth.passkey.options', 'uses' => 'Auth\PasskeyLoginController@options']);
+Route::post('/login/passkey', ['middleware' => 'guest', 'as' => 'auth.passkey.login', 'uses' => 'Auth\PasskeyLoginController@login']);
 Route::post('/logout', ['middleware' => 'auth', 'uses' => 'AuthController@logout']);
 Route::post('/pusher/auth', ['middleware' => 'auth', 'uses' => 'AuthController@authenticatePusher']);
 
@@ -60,6 +62,11 @@ Route::delete('/u/{user}/observe', ['middleware' => 'auth', 'uses' => 'UserContr
 // Settings
 Route::get('/settings', ['as' => 'user_settings', 'middleware' => 'auth', 'uses' => 'SettingsController@showSettings']);
 Route::post('/settings/save/settings', ['middleware' => 'auth', 'uses' => 'SettingsController@saveSettings']);
+
+Route::post('/settings/passkeys/options', ['middleware' => 'auth', 'as' => 'settings.passkeys.options', 'uses' => 'Auth\PasskeyController@options']);
+Route::post('/settings/passkeys', ['middleware' => 'auth', 'as' => 'settings.passkeys.store', 'uses' => 'Auth\PasskeyController@store']);
+Route::delete('/settings/passkeys/{passkey}', ['middleware' => 'auth', 'as' => 'settings.passkeys.destroy', 'uses' => 'Auth\PasskeyController@destroy'])
+    ->where('passkey', '[0-9]+');
 
 /* Conversations ==================================================================================================== */
 Route::get('/conversations', ['middleware' => 'auth', 'uses' => 'ConversationController@showConversation']);
