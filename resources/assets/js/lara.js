@@ -23,6 +23,7 @@ import ContentsModule from './modules/contents'
 import CommentsModule from './modules/comments'
 import EntriesModule from './modules/entries'
 import PollsModule from './modules/polls'
+import PasskeysModule from './modules/passkeys'
 
 import autosize from 'autosize'
 import bootbox from 'bootbox'
@@ -53,6 +54,7 @@ $(document).ready(function () {
   const commentsModule = new CommentsModule()
   const entriesModule = new EntriesModule()
   const pollsModule = new PollsModule()
+  const passkeysModule = new PasskeysModule()
 
   Array
     .from(document.querySelectorAll('[data-toggle="popover"]'))
@@ -714,7 +716,13 @@ $(document).ready(function () {
   }
 
   if (document.location.hash && $('.nav-tabs a').length) {
-    $('.nav-tabs a[href="' + document.location.hash + ']"').tab('show')
+    const tab = $('.nav-tabs a[href="' + document.location.hash + '"]')
+    tab.tab('show')
+
+    // Showing a tab placed in a dropdown also opens that dropdown, close it again
+    tab.closest('.dropdown').find('[data-bs-toggle="dropdown"]').each(function () {
+      Dropdown.getOrCreateInstance(this).hide()
+    })
   }
 
   $('.nav-tabs a').on('shown.bs.tab', function (e) {

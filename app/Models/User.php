@@ -13,11 +13,13 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Laravel\Passport\HasApiTokens;
+use Spatie\LaravelPasskeys\Models\Concerns\HasPasskeys;
+use Spatie\LaravelPasskeys\Models\Concerns\InteractsWithPasskeys;
 use Strimoid\Models\Traits\HasAvatar;
 
-class User extends BaseModel implements AuthenticatableContract, CanResetPasswordContract, AuthorizableContract
+class User extends BaseModel implements AuthenticatableContract, CanResetPasswordContract, AuthorizableContract, HasPasskeys
 {
-    use Authenticatable, Authorizable, CanResetPassword, HasApiTokens, HasAvatar, Notifiable;
+    use Authenticatable, Authorizable, CanResetPassword, HasApiTokens, HasAvatar, InteractsWithPasskeys, Notifiable;
 
     protected string $avatarPath = 'avatars/';
     protected $table = 'users';
@@ -250,6 +252,14 @@ class User extends BaseModel implements AuthenticatableContract, CanResetPasswor
         $blockedUsersIds = $this->blockedUsers()->remember(60)->cacheTags($cacheTags)->pluck('id');
 
         return $blockedUsersIds->contains($user);
+    }
+
+    /**
+     * Name shown by browsers when choosing a passkey: users sign in with their username.
+     */
+    public function getPasskeyName(): string
+    {
+        return $this->name;
     }
 
     public function getRouteKey(): string

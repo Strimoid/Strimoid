@@ -19,6 +19,7 @@ class SettingsController extends BaseController
         $moderatedGroups = $user->moderatedGroups()->get();
         $blockedUsers = $user->blockedUsers()->get();
         $bans = $user->bannedGroups()->get();
+        $passkeys = $user->passkeys()->oldest()->get();
 
         return $this->viewFactory->make('user.settings', compact(
             'user',
@@ -26,7 +27,8 @@ class SettingsController extends BaseController
             'blockedGroups',
             'moderatedGroups',
             'blockedUsers',
-            'bans'
+            'bans',
+            'passkeys'
         ));
     }
 
