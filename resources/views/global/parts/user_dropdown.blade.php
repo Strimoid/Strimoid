@@ -29,7 +29,8 @@
             {{ trans('common.logout') }}
         </a>
 
-        {{ html()->form(action: action('AuthController@logout'))->class(['logout_form'])->open() }}
-        {{ html()->form()->close() }}
+        <form method="POST" action="{{ action('AuthController@logout') }}" class="logout_form">
+            @csrf
+        </form>
     </div>
 </li>

@@ -2,7 +2,8 @@
     <div class="modal-dialog modal-sm" role="document">
         <div class="modal-content">
             <div class="modal-body">
-                {{ html()->form(action: action('AuthController@login'))->class(['navbar-form'])->open() }}
+                <form method="POST" action="{{ action('AuthController@login') }}" class="navbar-form">
+                @csrf
                 <input type="text" name="username" placeholder="@ucFirstLang('auth.username')" class="form-control" style="margin-bottom: 10px" autocomplete="username" autofocus>
                 <input type="password" name="password" placeholder="@ucFirstLang('auth.password')" class="form-control" style="margin-bottom: 10px" autocomplete="current-password">
 
@@ -21,7 +22,7 @@
                 <button type="submit" class="btn btn-primary w-100 mt-3">
                     {{ ucfirst(trans('auth.sign_in')) }}
                 </button>
-                {{ html()->form()->close() }}
+                </form>
 
                 <hr>
 

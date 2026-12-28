@@ -3,13 +3,13 @@
 namespace Strimoid\Http\Middleware;
 
 use Closure;
-use GrahamCampbell\Throttle\Throttle;
+use Illuminate\Cache\RateLimiter;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 
 class RateLimit
 {
-    public function __construct(protected Throttle $throttle)
+    public function __construct(protected RateLimiter $limiter)
     {
     }
 
@@ -17,11 +17,14 @@ class RateLimit
     {
         if ($this->isEnabledFor($request)) {
             $limit = 25; // request limit
-            $time = 10; // ban time
+            $time = 10 * 60; // ban time in seconds
+            $key = 'rate-limit:' . sha1($request->ip() . '|' . $request->path());
 
-            if (false === $this->throttle->attempt($request, $limit, $time)) {
-                throw new TooManyRequestsHttpException($time * 60, 'Rate limit exceed.');
+            if ($this->limiter->tooManyAttempts($key, $limit)) {
+                throw new TooManyRequestsHttpException($time, 'Rate limit exceed.');
             }
+
+            $this->limiter->hit($key, $time);
         }
 
         return $next($request);

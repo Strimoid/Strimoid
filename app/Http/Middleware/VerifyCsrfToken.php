@@ -2,9 +2,9 @@
 
 namespace Strimoid\Http\Middleware;
 
-use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken as IlluminateVerifyCsrfToken;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 
-class VerifyCsrfToken extends IlluminateVerifyCsrfToken
+class VerifyCsrfToken extends PreventRequestForgery
 {
     /** @var array */
     protected $except = ['oauth2/', 'api/', 'pusher/'];

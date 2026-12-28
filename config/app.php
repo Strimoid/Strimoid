@@ -169,7 +169,6 @@ return [
          * Third party Service Providers...
          */
         Bugsnag\BugsnagLaravel\BugsnagServiceProvider::class,
-        GrahamCampbell\Throttle\ThrottleServiceProvider::class,
         Intervention\Image\Laravel\ServiceProvider::class,
         Jenssegers\Agent\AgentServiceProvider::class,
         Laracasts\Flash\FlashServiceProvider::class,
